@@ -3,7 +3,7 @@
     "version": "0.2.11",
     "author": "hackolade",
     "engines": {
-        "hackolade": "4.3.1",
+        "hackolade": "7.7.10",
         "hackoladePlugin": "1.0.0"
     },
     "contributes": {
@@ -25,6 +25,7 @@
     "description": "Hackolade plugin for Elasticsearch v7 and above",
     "dependencies": {
         "@elastic/elasticsearch": "7.17.14",
+        "@hackolade/fetch": "1.5.0",
         "async": "3.2.6",
         "lodash": "4.18.1",
         "zod": "4.6.7"

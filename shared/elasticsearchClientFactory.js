@@ -1,6 +1,6 @@
 const { ConnectionType } = require('../enums/connectionTypeEnum');
-const fs = require('fs');
 const elasticsearch = require('@elastic/elasticsearch');
+const { HckFetchConnection } = require('./hckFetchConnection');
 const { assertExists } = require('../util/errorUtil');
 
 class ElasticSearchClientFactory {
@@ -80,23 +80,6 @@ class ElasticSearchClientFactory {
 	}
 
 	/**
-	 * @return {undefined | {
-	 *     ca: string | Buffer,
-	 *     rejectUnauthorized: Boolean,
-	 * }}
-	 * */
-	static #getTlsConfig(connectionInfo) {
-		const { is_ssl, ca, rejectUnauthorized } = connectionInfo;
-		if (!is_ssl) {
-			return undefined;
-		}
-		return {
-			ca: fs.readFileSync(String(ca)),
-			rejectUnauthorized: Boolean(rejectUnauthorized),
-		};
-	}
-
-	/**
 	 * @param connectionInfo {ConnectionInfo}
 	 * @throws Error
 	 * */
@@ -106,11 +89,11 @@ class ElasticSearchClientFactory {
 		const { username, password } = connectionInfo;
 		const nodeConfig = ElasticSearchClientFactory.#getNodeConfig(connectionInfo);
 		return new elasticsearch.Client({
+			Connection: HckFetchConnection,
 			auth: {
 				username,
 				password,
 			},
-			ssl: ElasticSearchClientFactory.#getTlsConfig(connectionInfo),
 			...nodeConfig,
 		});
 	}
