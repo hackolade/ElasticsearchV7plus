@@ -37,7 +37,7 @@ esbuild
 		outdir: RELEASE_FOLDER_PATH,
 		minify: true,
 		logLevel: 'info',
-		external: ['lodash'],
+		external: ['electron', 'lodash'],
 		define: {
 			__BUNDLED_TEMPLATES__: JSON.stringify(loadBundledTemplates()),
 		},

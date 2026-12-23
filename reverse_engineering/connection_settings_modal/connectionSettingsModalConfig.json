@@ -111,27 +111,5 @@
 				"defaultValue": ""
 			}
 		]
-	},
-	{
-		"lowerTab": "SSL",
-		"structure": [
-			{
-				"inputLabel": "Enable SSL",
-				"inputKeyword": "is_ssl",
-				"inputType": "checkbox"
-			},
-			{
-				"inputLabel": "Authority Certificate",
-				"inputKeyword": "ca",
-				"inputType": "file",
-				"extensions": ["pem", "crt", "key"],
-				"isHiddenKey": true
-			},
-			{
-				"inputLabel": "Reject Unauthorized",
-				"inputKeyword": "rejectUnauthorized",
-				"inputType": "checkbox"
-			}
-		]
 	}
 ]
